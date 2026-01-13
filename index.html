@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pulse Hunter | Hacker Interface</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: #000;
+            overflow: hidden;
+            color: #00ff9c;
+        }
+        /* ====== VORTEX ====== */
+        
+        .vortex {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 900px;
+            height: 900px;
+            background: conic-gradient( from 0deg, #00ff9c, #003b2a, #00ff9c);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 20s linear infinite;
+            filter: blur(60px);
+            opacity: 0.25;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+        /* ====== RADAR GRID ====== */
+        
+        .grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 255, 156, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 156, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* ====== CENTER CONTENT ====== */
+        
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 0 25px rgba(0, 255, 156, 0.8);
+        }
+        
+        .typing {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #b6ffe5;
+            min-height: 30px;
+        }
+        /* ====== SCAN LINE ====== */
+        
+        .scan {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff9c, transparent);
+            animation: scan 4s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+            100% {
+                top: 100%;
+            }
+        }
+        /* ====== BUTTON ====== */
+        
+        button {
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid #00ff9c;
+            color: #00ff9c;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #00ff9c;
+            color: #000;
+            box-shadow: 0 0 30px #00ff9c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="vortex"></div>
+    <div class="grid"></div>
+    <div class="scan"></div>
+
+    <div class="center">
+        <h1>Pulse Hunter™</h1>
+        <div class="typing" id="typing"></div>
+        <a href="rehab2.html">
+            <button>ENTER SYSTEM</button>
+        </a>
+    </div>
+
+    <script>
+        const text = [
+            "نحن لا نحمي النظام...",
+            "نحن نراقب المعالج نفسه",
+            "الفيزياء لا يمكن اختراقها",
+            "Pulse Hunter™ Online"
+        ];
+
+        let index = 0;
+        let char = 0;
+        const speed = 60;
+        const element = document.getElementById("typing");
+
+        function typeEffect() {
+            if (char < text[index].length) {
+                element.innerHTML += text[index].charAt(char);
+                char++;
+                setTimeout(typeEffect, speed);
+            } else {
+                setTimeout(() => {
+                    element.innerHTML = "";
+                    char = 0;
+                    index = (index + 1) % text.length;
+                    typeEffect();
+                }, 1500);
+            }
+        }
+
+        typeEffect();
+    </script>
+
+</body>
+
+</html>

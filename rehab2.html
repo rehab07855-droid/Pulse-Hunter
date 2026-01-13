@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pulse Hunter™ | Core Technology</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Cairo
+        }
+        
+        body {
+            background: #010101;
+            color: #caffea;
+            overflow-x: hidden;
+        }
+        /* SCANLINES */
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 3px;
+            pointer-events: none;
+            z-index: 999;
+        }
+        /* NAV */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px;
+            border-bottom: 1px solid #00ff9c33;
+            z-index: 1000
+        }
+        
+        nav a {
+            color: #00ff9c;
+            margin: 0 18px;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative
+        }
+        
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00ff9c;
+            transition: .3s
+        }
+        
+        nav a:hover::after {
+            width: 100%
+        }
+        /* HERO */
+        
+        .hero {
+            padding: 150px 8% 100px;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            color: #00ff9c;
+            text-shadow: 0 0 12px #00ff9c55;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0% {
+                text-shadow: 2px 0 #00ff9c, -2px 0 #ff0033
+            }
+            50% {
+                text-shadow: -2px 0 #00ff9c, 2px 0 #ff0033
+            }
+            100% {
+                text-shadow: 2px 0 #00ff9c, -2px 0 #ff0033
+            }
+        }
+        
+        .hero p {
+            max-width: 900px;
+            line-height: 1.9;
+            margin-top: 25px;
+            opacity: .9
+        }
+        /* TECH GRID */
+        
+        .tech {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+        /* CARD */
+        
+        .card {
+            background: #030303;
+            border: 1px solid #00ff9c22;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: .4s;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(0, 255, 156, .15), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .card:hover::before {
+            transform: translateX(100%);
+            transition: 1s;
+        }
+        
+        .card:hover {
+            border-color: #00ff9c;
+            box-shadow: 0 0 35px #00ff9c33;
+        }
+        
+        .card h3 {
+            color: #00ff9c;
+            margin-bottom: 10px;
+        }
+        
+        .card span {
+            font-size: .8rem;
+            opacity: .6
+        }
+        
+        .card .hidden {
+            margin-top: 15px;
+            font-size: .9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: .4s;
+        }
+        
+        .card:hover .hidden {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* TERMINAL */
+        
+        .terminal {
+            margin-top: 90px;
+            background: #000;
+            border: 1px solid #00ff9c55;
+            padding: 25px;
+            font-family: monospace;
+            color: #00ff9c;
+        }
+        
+        .terminal div {
+            margin-bottom: 6px;
+            animation: typing .4s steps(20);
+        }
+        
+        @keyframes typing {
+            from {
+                width: 0;
+                overflow: hidden
+            }
+            to {
+                width: 100%
+            }
+        }
+        /* FOOTER */
+        
+        footer {
+            margin-top: 140px;
+            padding: 40px;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid #00ff9c22;
+            color: #888
+        }
+        
+        footer span {
+            display: block;
+            margin-top: 8px;
+            color: #00ff9c;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="3.html">التقنية</a>
+        <a href="1.html">الهجمات</a>
+        <a href="2.html">الاستثمار</a>
+        <a href="4.html">محاكاه</a>
+    </nav>
+
+    <div class="hero">
+        <h1>CORE TECHNOLOGY</h1>
+        <p>
+            Pulse Hunter™ لا يثق بالبرمجيات، لا يرى ما يظهر على الشاشة… بل يقرأ ما يحدث **داخل السيليكون نفسه**.
+        </p>
+
+        <div class="tech">
+
+            <div class="card">
+                <h3>📡 EM SIGNATURE</h3>
+                <span>Electromagnetic Layer</span>
+                <div class="hidden">
+                    تحليل النبض الكهرومغناطيسي للمعالج لاكتشاف تعليمات خبيثة لا تظهر للنظام.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔥 THERMAL DRIFT</h3>
+                <span>Heat Behavior</span>
+                <div class="hidden">
+                    أي انحراف حراري غير مبرر قد يعني تنفيذ تعليمات منخفضة المستوى.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧠 AI CORE</h3>
+                <span>Self Learning Engine</span>
+                <div class="hidden">
+                    الذكاء الاصطناعي يتعلم الجهاز نفسه وليس تواقيع هجمات عامة.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧩 OS BLIND</h3>
+                <span>Out of Band</span>
+                <div class="hidden">
+                    يعمل خارج نظام التشغيل، لا يمكن تعطيله أو خداعه.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="terminal">
+            <div>> Initializing physical sensors...</div>
+            <div>> EM baseline acquired</div>
+            <div>> AI model synchronized</div>
+            <div>> Monitoring silicon behavior</div>
+            <div>> SYSTEM ARMED</div>
+        </div>
+    </div>
+
+    <footer>
+        Pulse Hunter™ — Physical Cyber Security Layer
+        <span>© 2026 — All Intellectual Property Rights Reserved</span>
+        <span>Developed & Designed by:— Rahab Saad AbuTayeh 👑</span>
+    </footer>
+
+</body>
+
+</html>

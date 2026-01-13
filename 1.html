@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pulse Hunter™ | الهجمات</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Cairo
+        }
+        
+        body {
+            background: #010101;
+            color: #caffea;
+            overflow-x: hidden
+        }
+        /* Scanlines */
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(255, 255, 255, .02) 1px, transparent 1px);
+            background-size: 100% 3px;
+            pointer-events: none;
+        }
+        /* NAV */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px;
+            border-bottom: 1px solid #ff003322;
+            z-index: 1000
+        }
+        
+        nav a {
+            color: #ff0033;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold
+        }
+        
+        nav a:hover {
+            color: #fff
+        }
+        /* HERO */
+        
+        .hero {
+            padding: 140px 8% 60px
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: #ff0033;
+            text-shadow: 0 0 15px #ff003355
+        }
+        
+        .hero p {
+            max-width: 900px;
+            margin-top: 20px;
+            line-height: 1.9
+        }
+        /* BUTTON DEMO */
+        
+        .demo-btn {
+            margin-top: 40px;
+            padding: 15px 45px;
+            border: 2px solid #ff0033;
+            background: transparent;
+            color: #ff0033;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .demo-btn:hover {
+            background: #ff0033;
+            color: #000;
+        }
+        /* ATTACK CARDS */
+        
+        .attacks {
+            margin-top: 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        
+        .card {
+            background: #030303;
+            border: 1px solid #ff003322;
+            padding: 25px;
+            transition: .4s;
+        }
+        
+        .card:hover {
+            border-color: #ff0033;
+            box-shadow: 0 0 35px #ff003322;
+        }
+        
+        .card h3 {
+            color: #ff0033
+        }
+        
+        .card small {
+            opacity: .6
+        }
+        
+        .card p {
+            margin-top: 10px;
+            line-height: 1.7
+        }
+        
+        .card button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid #ff0033;
+            color: #ff0033;
+            cursor: pointer;
+        }
+        
+        .card button:hover {
+            background: #ff0033;
+            color: #000
+        }
+        /* SIMULATION */
+        
+        .sim {
+            margin-top: 80px;
+            background: #000;
+            border: 1px solid #ff003355;
+            padding: 25px;
+            font-family: monospace;
+            color: #ff0033;
+            min-height: 240px;
+            overflow: hidden;
+        }
+        /* ALERT */
+        
+        body.alert {
+            background: #120000
+        }
+        /* FOOTER */
+        
+        footer {
+            margin-top: 120px;
+            padding: 40px;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid #ff003322;
+            color: #888
+        }
+        
+        footer span {
+            display: block;
+            margin-top: 8px;
+            color: #ff0033;
+            font-weight: bold
+        }
+        
+        .chat-toggle {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #00ff9c;
+            color: #000;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #00ff9c88;
+            z-index: 2000;
+        }
+        
+        .chat-box {
+            position: fixed;
+            bottom: 90px;
+            left: 25px;
+            width: 280px;
+            background: #000;
+            border: 1px solid #00ff9c55;
+            display: none;
+            flex-direction: column;
+            z-index: 2000;
+        }
+        
+        .chat-header {
+            padding: 10px;
+            background: #00ff9c;
+            color: #000;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .chat-messages {
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+        }
+        
+        .chat-messages .bot {
+            color: #00ff9c;
+            margin-bottom: 8px;
+        }
+        
+        .chat-messages .user {
+            color: #fff;
+            margin-bottom: 8px;
+            text-align: right;
+        }
+        
+        .chat-box input {
+            border: none;
+            padding: 10px;
+            outline: none;
+            background: #020202;
+            color: #00ff9c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="rehab2.html">الرئيسية</a>
+        <a href="3.html">التقنية</a>
+        <a href="1.html">الهجمات</a>
+        <a href="2.html">الاستثمار</a>
+        <a href="4.html">محاكاه</a>
+
+    </nav>
+
+    <div class="hero">
+        <h1>💣 مختبر محاكاة الهجمات</h1>
+        <p>
+            عرض تفاعلي يوضح كيف يتم اكتشاف الهجمات الفيزيائية التي تتجاوز جميع حلول الحماية التقليدية.
+        </p>
+
+        <!-- DEMO MODE -->
+
+
+        <!-- زر تشغيل الديمو -->
+        <button class="demo-btn" onclick="startDemo()">
+ <a href="https://youtu.be/Phmt8UrofDY" class="btn-link" target="_blank">
+     ▶️ تشغيل Demo Mode 
+</a>
+</button>
+
+        <div class="attacks">
+
+            <div class="card">
+                <h3>🧠 DMA Injection</h3>
+                <small>Direct Memory Access</small>
+                <p>وصول مباشر للذاكرة دون نظام التشغيل.</p>
+                <button onclick="simulate('DMA Injection',90)">Simulate</button>
+            </div>
+
+            <div class="card">
+                <h3>🧬 Firmware Rootkit</h3>
+                <small>Persistent Malware</small>
+                <p>برمجيات خبيثة داخل Firmware.</p>
+                <button onclick="simulate('Firmware Rootkit',85)">Simulate</button>
+            </div>
+
+            <div class="card">
+                <h3>📡 EM Side Channel</h3>
+                <small>Electromagnetic Leakage</small>
+                <p>تسريب بيانات عبر الإشعاع الكهرومغناطيسي.</p>
+                <button onclick="simulate('EM Side Channel',70)">Simulate</button>
+            </div>
+
+        </div>
+
+        <div class="sim" id="simBox">
+            > System idle. Awaiting demo or manual simulation...
+        </div>
+    </div>
+
+    <footer>
+        Pulse Hunter™ — Physical Cyber Security Layer
+        <span>© 2026 — All Intellectual Property Rights Reserved</span>
+        <span>Developed & Designed by:— Rahab Saad AbuTayeh 👑</span>
+    </footer>
+
+    <script>
+        const simBox = document.getElementById("simBox");
+
+        function simulate(name, risk) {
+            document.body.classList.add("alert");
+            simBox.innerHTML = "";
+
+            const steps = [
+                "Initializing sensors...",
+                "Monitoring hardware behavior...",
+                "Detecting anomalies...",
+                "⚠️ " + name + " detected",
+                "Risk Level: " + risk + "%",
+                "AI Verdict: Hardware-level threat confirmed",
+                "Action: Isolate system immediately"
+            ];
+
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < steps.length) {
+                    simBox.innerHTML += `<div>> ${steps[i]}</div>`;
+                    simBox.scrollTop = simBox.scrollHeight;
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, 500);
+
+            shake();
+        }
+
+        function startDemo() {
+            const attacks = [
+                () => simulate("DMA Injection", 90),
+                () => simulate("Firmware Rootkit", 85),
+                () => simulate("EM Side Channel", 70)
+            ];
+            let i = 0;
+
+            function next() {
+                if (i < attacks.length) {
+                    attacks[i]();
+                    i++;
+                    setTimeout(next, 4500);
+                }
+            }
+            next();
+        }
+
+        function shake() {
+            document.body.style.transform = "translateX(2px)";
+            setTimeout(() => document.body.style.transform = "translateX(-2px)", 80);
+            setTimeout(() => document.body.style.transform = "translateX(0)", 160);
+        }
+
+        function toggleChat() {
+            const box = document.getElementById("chatBox");
+            box.style.display = box.style.display === "flex" ? "none" : "flex";
+        }
+
+        function sendMsg(e) {
+            if (e.key === "Enter") {
+                const input = document.getElementById("chatInput");
+                const msg = input.value.trim();
+                if (!msg) return;
+
+                const chat = document.getElementById("chatMessages");
+                chat.innerHTML += `<div class="user">${msg}</div>`;
+                input.value = "";
+
+                setTimeout(() => {
+                    chat.innerHTML += `<div class="bot">${botReply(msg)}</div>`;
+                    chat.scrollTop = chat.scrollHeight;
+                }, 600);
+            }
+        }
+
+        function botReply(msg) {
+            msg = msg.toLowerCase();
+
+            if (msg.includes("ai")) return "نستخدم AI لاكتشاف الأنماط غير الطبيعية داخل المعالج.";
+            if (msg.includes("em")) return "نراقب الإشارات الكهرومغناطيسية للمعالج.";
+            if (msg.includes("thermal")) return "نحلل الانحراف الحراري لاكتشاف الهجمات.";
+            if (msg.includes("threat")) return "Threat Mode يوضح سلوك النظام تحت الهجوم.";
+
+            return "سؤال ممتاز 👌، النظام يعتمد على تحليل فيزيائي مباشر.";
+        }
+    </script>
+    <!-- CHAT BOT -->
+    <div class="chat-toggle" onclick="toggleChat()">💬</div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">Pulse Bot 🤖</div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot">أهلاً 👋 أنا Pulse Bot، اسأليني عن التقنية.</div>
+        </div>
+        <input type="text" id="chatInput" placeholder="اكتبي سؤالك..." onkeydown="sendMsg(event)">
+    </div>
+
+</body>
+
+</html>

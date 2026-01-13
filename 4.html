@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pulse Hunter | Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            background: #05070c;
+            color: #00ffe1;
+            font-family: 'Orbitron', monospace;
+        }
+        /* NAV */
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            background: #000;
+            border-bottom: 1px solid #00ffe1;
+        }
+        
+        nav a {
+            color: #00ffe1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        nav a:hover {
+            color: #ff004c
+        }
+        /* HUMAN VISION */
+        
+        #visionMode {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: rgba(0, 255, 100, 0.05);
+            transition: 0.5s;
+            z-index: 1;
+        }
+        
+        #visionText {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: #000;
+            border: 1px solid #00ffe1;
+            z-index: 2;
+        }
+        
+        .vision-safe {
+            background: rgba(0, 255, 100, 0.05)
+        }
+        
+        .vision-warn {
+            background: rgba(255, 200, 0, 0.08)
+        }
+        
+        .vision-danger {
+            background: rgba(255, 0, 60, 0.15);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 rgba(255, 0, 60, .2)
+            }
+            50% {
+                box-shadow: 0 0 100px rgba(255, 0, 60, .6)
+            }
+            100% {
+                box-shadow: 0 0 0 rgba(255, 0, 60, .2)
+            }
+        }
+        /* LAYOUT */
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+        /* PANELS */
+        
+        .panel {
+            border: 1px solid #00ffe1;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(0, 255, 225, 0.05);
+        }
+        /* BARS */
+        
+        .metric {
+            margin-bottom: 15px
+        }
+        
+        .bar {
+            height: 10px;
+            background: #022;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .fill {
+            height: 100%;
+            width: 0%;
+            background: #00ffe1;
+            transition: 0.4s;
+        }
+        /* THREAT */
+        
+        #threat {
+            text-align: center;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        
+        .safe {
+            color: #00ff6a
+        }
+        
+        .warn {
+            color: #ffd000
+        }
+        
+        .danger {
+            color: #ff004c
+        }
+        /* RADAR */
+        
+        #radar {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: auto;
+            border-radius: 50%;
+            border: 2px solid #00ffe1;
+        }
+        
+        .sweep {
+            position: absolute;
+            width: 50%;
+            height: 2px;
+            background: #00ffe1;
+            top: 50%;
+            left: 50%;
+            transform-origin: left;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0)
+            }
+            to {
+                transform: rotate(360deg)
+            }
+        }
+        
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ff004c;
+            border-radius: 50%;
+        }
+        /* LOG */
+        
+        #log,
+        #python {
+            background: #000;
+            padding: 15px;
+            height: 220px;
+            overflow: auto;
+            font-size: 12px;
+            border-radius: 8px;
+            white-space: pre-line;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #00ffe1;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="rehab2.html">الرئيسية</a>
+        <a href="3.html">التقنية</a>
+        <a href="1.html">الهجمات</a>
+        <a href="2.html">الاستثمار</a>
+        <a href="4.html">محاكاه</a>
+    </nav>
+
+    <div id="visionMode" class="vision-safe"></div>
+    <div id="visionText">👁️ HUMAN VISION MODE: SAFE</div>
+
+    <div class="container">
+
+        <div class="panel">
+            <h3>📡 إشارات الجهاز</h3>
+
+            <div class="metric">EM Signal
+                <div class="bar">
+                    <div id="em" class="fill"></div>
+                </div>
+            </div>
+            <div class="metric">Temperature
+                <div class="bar">
+                    <div id="temp" class="fill"></div>
+                </div>
+            </div>
+            <div class="metric">CPU Activity
+                <div class="bar">
+                    <div id="cpu" class="fill"></div>
+                </div>
+            </div>
+
+            <div id="threat" class="safe">🟢 SAFE</div>
+        </div>
+
+        <div class="panel">
+            <h3>🧠 Radar</h3>
+            <div id="radar">
+                <div class="sweep"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>📜 AI Logs</h3>
+            <div id="log"></div>
+        </div>
+
+        <div class="panel">
+            <h3>🐍 Python Simulation</h3>
+            <div id="python"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Pulse Hunter — Rahab Saad AbuTayeh
+    </footer>
+
+    <script>
+        const em = document.getElementById("em");
+        const temp = document.getElementById("temp");
+        const cpu = document.getElementById("cpu");
+        const threat = document.getElementById("threat");
+        const log = document.getElementById("log");
+        const radar = document.getElementById("radar");
+        const vision = document.getElementById("visionMode");
+        const visionText = document.getElementById("visionText");
+        const python = document.getElementById("python");
+
+        const py = [
+            "em = capture_em_signal()",
+            "features = extract_features(em)",
+            "anomaly = ai_model.predict(features)",
+            "",
+            "if anomaly:",
+            "    isolate_hardware()",
+            "    alert()",
+            "else:",
+            "    system_safe()"
+        ];
+        let pi = 0;
+        setInterval(() => {
+            if (pi < py.length) {
+                python.innerHTML += py[pi++] + "<br>"
+            }
+        }, 500);
+
+        function logMsg(m) {
+            log.innerHTML += "> " + m + "<br>";
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function dot() {
+            const d = document.createElement("div");
+            d.className = "dot";
+            d.style.left = Math.random() * 240 + "px";
+            d.style.top = Math.random() * 240 + "px";
+            radar.appendChild(d);
+            setTimeout(() => d.remove(), 2000);
+        }
+
+        setInterval(() => {
+            let e = Math.random() * 100;
+            let t = Math.random() * 100;
+            let c = Math.random() * 100;
+
+            em.style.width = e + "%";
+            temp.style.width = t + "%";
+            cpu.style.width = c + "%";
+
+            if (e > 75 || t > 75) {
+                threat.className = "danger";
+                threat.innerHTML = "🔴 THREAT";
+                vision.className = "vision-danger";
+                visionText.innerHTML = "👁️ DANGER";
+                logMsg("⚠️ Physical anomaly");
+                dot();
+            } else if (e > 50) {
+                threat.className = "warn";
+                threat.innerHTML = "🟡 MONITOR";
+                vision.className = "vision-warn";
+                visionText.innerHTML = "👁️ WARNING";
+                logMsg("Monitoring signals");
+            } else {
+                threat.className = "safe";
+                threat.innerHTML = "🟢 SAFE";
+                vision.className = "vision-safe";
+                visionText.innerHTML = "👁️ SAFE";
+                logMsg("System stable");
+            }
+        }, 1500);
+    </script>
+
+</body>
+
+</html>

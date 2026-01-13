@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pulse Hunter™ | الاستثمار</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Cairo
+        }
+        
+        body {
+            background: #010101;
+            color: #caffea;
+            overflow-x: hidden;
+        }
+        /* NAV */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px;
+            border-bottom: 1px solid #00ff9c33;
+            z-index: 1000
+        }
+        
+        nav a {
+            color: #00ff9c;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold
+        }
+        
+        nav a:hover {
+            color: #fff
+        }
+        /* HERO */
+        
+        .hero {
+            padding: 140px 8% 60px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: #00ff9c;
+            text-shadow: 0 0 12px #00ff9c55;
+        }
+        
+        .hero p {
+            max-width: 900px;
+            line-height: 1.9;
+            margin-top: 20px;
+            opacity: .9
+        }
+        /* STOCK GRID */
+        
+        .stocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .stock {
+            background: #030303;
+            border: 1px solid #00ff9c22;
+            padding: 20px;
+            transition: .3s;
+            cursor: pointer;
+        }
+        
+        .stock:hover {
+            border-color: #00ff9c;
+            box-shadow: 0 0 20px #00ff9c22;
+        }
+        
+        .stock h3 {
+            color: #00ff9c;
+            margin-bottom: 5px;
+        }
+        
+        .stock .price {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        
+        .stock .change {
+            opacity: .7;
+            font-size: 1rem;
+        }
+        /* LOG */
+        
+        .log {
+            background: #000;
+            border: 1px solid #00ff9c55;
+            padding: 20px;
+            font-family: monospace;
+            color: #00ff9c;
+            height: 160px;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+        /* FOOTER */
+        
+        footer {
+            margin-top: 100px;
+            padding: 40px;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid #00ff9c22;
+            color: #888
+        }
+        
+        footer span {
+            display: block;
+            margin-top: 8px;
+            color: #00ff9c;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="rehab2.html">الرئيسية</a>
+        <a href="3.html">التقنية</a>
+        <a href="1.html">الهجمات</a>
+        <a href="2.html">الاستثمار</a>
+        <a href="4.html">محاكاه</a>
+    </nav>
+
+    <div class="hero">
+        <h1>📈 Dashboard الاستثمار</h1>
+        <p>
+            تتبع الأسهم الحية لمحاكاة بيئة استثمارية حقيقية. أرقام حقيقية متغيرة، مع logs صغيرة توضح الأحداث.
+        </p>
+
+        <div class="stocks" id="stocks">
+            <div class="stock" data-name="AAPL">
+                <h3>Apple Inc.</h3>
+                <div class="price">$<span class="value">150</span></div>
+                <div class="change">+0.00%</div>
+            </div>
+            <div class="stock" data-name="GOOG">
+                <h3>Google LLC</h3>
+                <div class="price">$<span class="value">2800</span></div>
+                <div class="change">+0.00%</div>
+            </div>
+            <div class="stock" data-name="TSLA">
+                <h3>Tesla Inc.</h3>
+                <div class="price">$<span class="value">700</span></div>
+                <div class="change">+0.00%</div>
+            </div>
+            <div class="stock" data-name="AMZN">
+                <h3>Amazon.com</h3>
+                <div class="price">$<span class="value">3300</span></div>
+                <div class="change">+0.00%</div>
+            </div>
+        </div>
+
+        <div class="log" id="log">
+            > Market idle. Waiting for updates...
+        </div>
+    </div>
+
+    <footer>
+        Pulse Hunter™ — Physical Cyber Security Layer
+        <span>© 2026 — All Intellectual Property Rights Reserved</span>
+        <span>Developed & Designed by:— Rahab Saad AbuTayeh 👑</span>
+    </footer>
+
+    <script>
+        const stocks = document.querySelectorAll(".stock");
+        const logBox = document.getElementById("log");
+
+        function getRandomChange() {
+            return (Math.random() * 4 - 2).toFixed(2); // -2% to +2%
+        }
+
+        setInterval(() => {
+            stocks.forEach(stock => {
+                let valueEl = stock.querySelector(".value");
+                let changeEl = stock.querySelector(".change");
+
+                let oldVal = parseFloat(valueEl.textContent);
+                let percentChange = getRandomChange();
+                let newVal = (oldVal * (1 + percentChange / 100)).toFixed(2);
+
+                valueEl.textContent = newVal;
+                changeEl.textContent = (percentChange > 0 ? "+" : "") + percentChange + "%";
+
+                // log update
+                const line = document.createElement("div");
+                line.textContent = `> ${stock.dataset.name} updated: ${newVal} (${changeEl.textContent})`;
+                logBox.appendChild(line);
+                logBox.scrollTop = logBox.scrollHeight;
+                if (logBox.children.length > 10) logBox.removeChild(logBox.firstChild);
+            });
+        }, 2000);
+    </script>
+
+</body>
+
+</html>
